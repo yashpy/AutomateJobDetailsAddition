@@ -335,7 +335,7 @@ if (!window.__jpAgent) {
     const before = new Set(optionNodes(document, "").map((o) => o.text));
     const fieldText = () => clean(el.innerText || el.value || "");
     const startText = fieldText();
-    // Another field's search box still focused (Workday phone code): blur it, or our typing lands there ("Arizona" in Country Phone Code).
+    // Another field's search box still focused (Workday phone code): blur it, or our typing lands there (a state name in Country Phone Code).
     if (document.activeElement && document.activeElement !== document.body && !el.contains(document.activeElement)) document.activeElement.blur();
     el.scrollIntoView({ block: "center" });
     realClick(el);

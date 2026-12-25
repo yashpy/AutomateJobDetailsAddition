@@ -16,7 +16,7 @@ const form = { url: "https://x.wd1.myworkdayjobs.com/apply/step1", invalid: [] }
 
 test("keepAsIs: a field I filled is never changed again while it has a value", () => {
   const { a } = mk();
-  const f = { id: "0.4", label: "City", kind: "text", value: "Tempe" };
+  const f = { id: "0.4", label: "City", kind: "text", value: "Springfield" };
   assert.equal(a.keepAsIs(f, form), false);
   a.markDone(f, form);
   assert.equal(a.keepAsIs(f, form), true);

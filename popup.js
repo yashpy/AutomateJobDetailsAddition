@@ -30,7 +30,7 @@ const SITE_PREFIX_RE = /^[\w-]+\.(jobs|com|io|co|ai|bio|org|net|dev|app)\s*[:|-]
 const TLD_SUFFIX_RE = /\.(jobs|com|io|co|ai|bio|org|net|dev|app)$/i;
 // Trailing page-chrome glued onto a real role ("... Intern Job Details")
 const TITLE_TAIL_RE = /\s*[-–—|·:]?\s*(job details?|job description|job opening|job posting|job post|apply now|careers?|jobs?|job)\s*$/i;
-// Aggregator title tails: "Forward Deployed Engineer Job in US", "... Jobs in Tempe, AZ"
+// Aggregator title tails: "Forward Deployed Engineer Job in US", "... Jobs in Austin, TX"
 const LOCATION_TAIL_RE = /\s*[-–—|·,]?\s*jobs?\s+(in|at|near)\s+.+$/i;
 // Adzuna-style "About Ortelan" section heading names the hiring company
 const ABOUT_HEADING_RE = /^about\s+(?!us\b|the\b|our\b|this\b|me\b|you\b)(.{2,60})$/i;

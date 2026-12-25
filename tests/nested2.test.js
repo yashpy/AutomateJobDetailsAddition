@@ -78,7 +78,7 @@ test("a phone code list opened first: closed, field reopened, source still picke
   assert.equal(w.value, "Walmart Career Site");
 });
 
-test("phone code list already open before we start: closed first, no Arizona-style mixup", async () => {
+test("phone code list already open before we start: closed first, no state-in-phone-code mixup", async () => {
   const w = walmart();
   const ctx = load(w.chrome);
   // open a phone code list before the choose starts

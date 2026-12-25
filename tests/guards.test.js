@@ -37,10 +37,10 @@ test("JpTabs claim / release", () => {
   assert.ok(JpTabs.claim(1, "B"));
 });
 
-const FACTS = "Candidate: Alex Example, Tempe, AZ. M.S. Computer Science, Arizona State University, graduating May 2027. 3+ years software engineer at Sample Inc. Skills: Python, Kafka, Airflow.";
+const FACTS = "Candidate: Alex Example, Springfield, AZ. M.S. Computer Science, Example State University, graduating May 2027. 3+ years software engineer at Sample Inc. Skills: Python, Kafka, Airflow.";
 
 test("groundedAnswer accepts answers the facts contain", () => {
-  assert.ok(groundedAnswer("University", "Arizona State University", FACTS, []));
+  assert.ok(groundedAnswer("University", "Example State University", FACTS, []));
   assert.ok(groundedAnswer("Which skills?", "Python, Kafka", FACTS, []));
   assert.ok(groundedAnswer("Graduation", "May 2027", FACTS, []));
 });
@@ -53,11 +53,11 @@ test("groundedAnswer rejects invented values", () => {
 });
 
 test("groundedAnswer: choices must be a real option; sensitive questions never from the model", () => {
-  assert.ok(groundedAnswer("Preferred office", "Tempe", FACTS, ["Tempe", "Austin"]));
-  assert.ok(!groundedAnswer("Preferred office", "Phoenix", FACTS, ["Tempe", "Austin"]));
+  assert.ok(groundedAnswer("Preferred office", "Springfield", FACTS, ["Springfield", "Austin"]));
+  assert.ok(!groundedAnswer("Preferred office", "Phoenix", FACTS, ["Springfield", "Austin"]));
   assert.ok(!groundedAnswer("Have you ever been convicted of a felony?", "No", FACTS, ["Yes", "No"]));
   assert.ok(!groundedAnswer("Desired salary", "Python", FACTS, []));
-  assert.ok(groundedAnswer("Spoken language", "Tempe", FACTS, ["Tempe"])); // "language" is not "age"
+  assert.ok(groundedAnswer("Spoken language", "Springfield", FACTS, ["Springfield"])); // "language" is not "age"
 });
 
 test("mimeFor and localFileName", () => {

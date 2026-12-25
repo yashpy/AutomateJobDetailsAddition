@@ -54,6 +54,6 @@ test("stale id after re-render: field found again and retried once", async () =>
     return { ok: true };
   });
   a.collect = async () => ({ fields: [{ id: "0.99", label: "City", kind: "text" }] });
-  assert.equal(await a.apply({ id: "0.5", label: "City", kind: "text" }, { text: "Tempe" }), true);
+  assert.equal(await a.apply({ id: "0.5", label: "City", kind: "text" }, { text: "Springfield" }), true);
   assert.equal(calls, 2);
 });
