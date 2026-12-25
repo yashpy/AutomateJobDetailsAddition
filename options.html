@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Autofill Profile</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 480px; margin: 24px auto; padding: 0 16px; }
+    h2 { margin-bottom: 2px; }
+    p.hint { color: #666; font-size: 12px; margin-top: 0; }
+    fieldset { border: 1px solid #ddd; border-radius: 6px; margin-bottom: 14px; }
+    legend { font-weight: 600; padding: 0 6px; }
+    label { display: block; font-size: 12px; color: #444; margin-top: 8px; }
+    input, select { width: 100%; box-sizing: border-box; padding: 6px; margin-top: 2px; font-size: 13px; }
+    .row { display: flex; gap: 10px; }
+    .row > div { flex: 1; }
+    button { padding: 10px 16px; font-size: 13px; cursor: pointer; margin-top: 10px; }
+    #status { margin-top: 10px; font-size: 12px; color: #157347; }
+  </style>
+</head>
+<body>
+  <h2>Autofill Profile</h2>
+  <p class="hint">Saved locally in the extension. Never leaves your browser except when the autofill script fills a page.</p>
+
+  <fieldset>
+    <legend>Basic Info</legend>
+    <div class="row">
+      <div><label>First name</label><input id="firstName" /></div>
+      <div><label>Last name</label><input id="lastName" /></div>
+    </div>
+    <label>Email</label><input id="email" />
+    <label>Phone</label><input id="phone" />
+    <label>Address</label><input id="address" />
+    <div class="row">
+      <div><label>City</label><input id="city" /></div>
+      <div><label>State</label><input id="state" /></div>
+      <div><label>Zip</label><input id="zip" /></div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Links</legend>
+    <label>LinkedIn</label><input id="linkedin" />
+    <label>GitHub</label><input id="github" />
+    <label>Portfolio / Website</label><input id="portfolio" />
+  </fieldset>
+
+  <fieldset>
+    <legend>Education</legend>
+    <label>School</label><input id="school" />
+    <label>Degree</label><input id="degree" />
+    <div class="row">
+      <div><label>Start date</label><input id="eduStart" placeholder="Aug 2025" /></div>
+      <div><label>End date</label><input id="eduEnd" placeholder="May 2027" /></div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Work Authorization</legend>
+    <label>Are you authorized to work in the US?</label>
+    <select id="workAuthorized"><option value="Yes">Yes</option><option value="No">No</option></select>
+    <label>Will you require sponsorship — Internship roles</label>
+    <select id="sponsorInternship"><option value="No">No</option><option value="Yes">Yes</option></select>
+    <label>Will you require sponsorship — Full-time roles</label>
+    <select id="sponsorFulltime"><option value="Yes">Yes</option><option value="No">No</option></select>
+  </fieldset>
+
+  <fieldset>
+    <legend>EEO (only auto-filled if a field is marked required)</legend>
+    <label>Gender</label>
+    <select id="gender"><option value="Man">Man</option><option value="Woman">Woman</option><option value="Decline">Decline to answer</option></select>
+    <label>Race/Ethnicity</label>
+    <select id="race"><option value="Asian">Asian</option></select>
+    <label>Veteran status</label>
+    <select id="veteran"><option value="No">Not a veteran</option><option value="Yes">Veteran</option></select>
+    <label>Disability status</label>
+    <select id="disability"><option value="No">No</option><option value="Yes">Yes</option></select>
+  </fieldset>
+
+  <fieldset>
+    <legend>Current / Most Recent Role</legend>
+    <label>Current company</label><input id="currentCompany" />
+    <label>Current title</label><input id="currentTitle" />
+  </fieldset>
+
+  <fieldset id="agentBox">
+    <legend>Auto Apply agent</legend>
+    <label>API keys (.env with GROQ / GEMINI / ANTHROPIC / OPENAI; tried in that order)</label>
+    <input type="file" id="envFile" accept=".env,text/plain" />
+    <div id="keyStatus" class="hint"></div>
+    <div class="row">
+      <div><label>OpenAI model</label><input id="m_openai" placeholder="gpt-4.1" /></div>
+      <div><label>Groq model</label><input id="m_groq" placeholder="openai/gpt-oss-120b" /></div>
+    </div>
+    <div class="row">
+      <div><label>Gemini model</label><input id="m_gemini" placeholder="auto (picks a working Gemini model)" /></div>
+      <div><label>Claude model</label><input id="m_anthropic" placeholder="claude-sonnet-5-5" /></div>
+    </div>
+    <label>Official transcript PDF (saved for all jobs)</label>
+    <input type="file" id="transcriptFile" accept="application/pdf" />
+    <div id="transcriptStatus" class="hint"></div>
+    <label>Default resume PDF (you can change it per job in the side panel)</label>
+    <input type="file" id="resumeFile" accept="application/pdf" />
+    <div id="resumeStatus" class="hint"></div>
+    <label>Resume text (used for fit score and verifier; auto filled from PDF when possible)</label>
+    <textarea id="resumeText" rows="6" style="width:100%;box-sizing:border-box;font-size:12px"></textarea>
+    <div class="row">
+      <div><label>Min fit score</label><input id="minScore" type="number" min="0" max="100" /></div>
+      <div><label>Max steps</label><input id="maxSteps" type="number" min="20" max="300" /></div>
+      <div><label>Pause per action (ms)</label><input id="slowMs" type="number" min="0" max="5000" step="100" /></div>
+    </div>
+    <label><input type="checkbox" id="autopilot" style="width:auto" /> Autopilot (defer optional unknowns)</label>
+    <label><input type="checkbox" id="tokenSaver" style="width:auto" /> Token saver (short history, screenshots only on first step and errors)</label>
+    <label><input type="checkbox" id="vision" style="width:auto" /> Vision (screenshots allowed)</label>
+    <label><input type="checkbox" id="verify" style="width:auto" /> Verifier before review</label>
+    <button id="saveAgent" type="button">Save Auto Apply settings</button>
+    <div id="agentStatus" class="hint"></div>
+  </fieldset>
+
+  <button id="save">Save Profile</button>
+  <div id="status"></div>
+
+  <script src="knowledge.js"></script>
+  <script src="knowledge.local.js"></script>
+  <script src="options.js"></script>
+  <script src="pdftext.js"></script>
+  <script src="options_agent.js"></script>
+</body>
+</html>

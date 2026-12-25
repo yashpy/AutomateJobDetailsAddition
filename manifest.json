@@ -1,0 +1,78 @@
+{
+  "manifest_version": 3,
+  "name": "AutomateJobDetailsAddition",
+  "version": "6",
+  "description": "Log job postings to your Sheet, save JDs as PDF, autofill, and Auto Apply: a live agent in the side panel that fills applications, asks when unsure, learns, and leaves Submit to you.",
+  "permissions": [
+    "identity",
+    "activeTab",
+    "tabs",
+    "storage",
+    "scripting",
+    "downloads",
+    "debugger",
+    "sidePanel",
+    "notifications",
+    "webNavigation",
+    "unlimitedStorage"
+  ],
+  "host_permissions": [
+    "https://www.googleapis.com/*",
+    "https://*.greenhouse.io/*",
+    "https://boards.greenhouse.io/*",
+    "https://job-boards.greenhouse.io/*",
+    "https://*.ashbyhq.com/*",
+    "https://*.lever.co/*",
+    "https://*.myworkdayjobs.com/*",
+    "<all_urls>"
+  ],
+  "oauth2": {
+    "client_id": "746047924390-d4velv8c8uhnmmtpovh30pea3947ph96.apps.googleusercontent.com",
+    "scopes": [
+      "https://www.googleapis.com/auth/spreadsheets"
+    ]
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Log job tabs to sheet"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "options_page": "options.html",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.greenhouse.io/*",
+        "https://boards.greenhouse.io/*",
+        "https://job-boards.greenhouse.io/*",
+        "https://*.ashbyhq.com/*",
+        "https://*.lever.co/*",
+        "https://*.myworkdayjobs.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "agent_content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}

@@ -1,0 +1,11 @@
+# Private personal data (see README → Setup)
+knowledge.local.js
+sheets.local.js
+*.local.js
+.env
+# Local tooling
+.github/modernize/
+node_modules/
+.DS_Store
+*.pem
+*.crx

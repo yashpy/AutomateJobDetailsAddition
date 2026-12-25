@@ -1,0 +1,61 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="star">✳</span> Auto Apply <span id="dot" class="dot off"></span><span id="prov" class="prov"></span></div>
+    <div id="score" class="score"></div>
+    <div class="chips">
+      <span class="chip" data-stage="read">READ</span>
+      <span class="chip" data-stage="fill">FILL</span>
+      <span class="chip" data-stage="ask">ASK</span>
+      <span class="chip human" data-stage="submit">YOU SUBMIT</span>
+    </div>
+    <nav>
+      <button id="tabRun" class="tab active">Agent</button>
+      <button id="tabBatch" class="tab">Batch</button>
+      <button id="tabMem" class="tab">Memory</button>
+    </nav>
+  </header>
+
+  <section id="runView">
+    <div id="log"></div>
+    <div id="ask" class="hidden"></div>
+    <div class="bar">
+      <button id="start" class="primary">▶ Auto Apply this tab</button>
+      <button id="files" title="Resume, transcript, engine">Files</button>
+      <button id="stop">■ Stop</button>
+    </div>
+    <div class="prompt"><input id="chat" placeholder="Or reply directly…" /><div class="foot-note">You always click Submit.</div></div>
+  </section>
+
+  <section id="batchView" class="hidden">
+    <div class="bbar">
+      <button id="bRefresh" class="ub">Refresh tabs</button>
+      <label>At once <select id="conc" class="ub"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+      <label title="Off: all jobs stay in this window as tabs; typing runs in parallel, tabs take turns in front for clicks. On: each job gets its own window, side by side."><input type="checkbox" id="tile"> separate windows</label>
+    </div>
+    <div id="batchList"></div>
+    <div class="bbar"><button id="bStart" class="primary">▶ Apply to selected</button><button id="bStopAll" class="ub">■ Stop all</button></div>
+    <div id="batchRuns"></div>
+  </section>
+
+  <section id="memView" class="hidden">
+    <div id="mem"></div>
+  </section>
+
+  <script src="pdftext.js"></script>
+  <script src="llm.js"></script>
+  <script src="agent.js"></script>
+  <script src="knowledge.js"></script>
+  <script src="knowledge.local.js"></script>
+  <script src="guards.js"></script>
+  <script src="localagent.js"></script>
+  <script src="nano.js"></script>
+  <script src="sidepanel.js"></script>
+  <script src="batch.js"></script>
+</body>
+</html>

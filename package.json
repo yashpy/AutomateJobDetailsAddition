@@ -1,0 +1,6 @@
+{
+  "private": true,
+  "scripts": {
+    "test": "node --test --test-timeout=20000 tests/*.test.js"
+  }
+}
